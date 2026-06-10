@@ -19,6 +19,18 @@
                     <p>Sign in to continue your career journey</p>
                 </div>
 
+                @if(session('success'))
+                    <div style="background-color: #d1fae5; color: #065f46; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; font-family: 'Poppins', sans-serif; font-weight: 500;">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div style="background-color: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; font-family: 'Poppins', sans-serif; font-weight: 500;">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 <form action="{{ url('/login') }}" method="POST">
                 @csrf
                     
@@ -31,7 +43,7 @@
                     <div class="input-div">
                         <label>Email</label>
                         <div class="field-wrapper">
-                            <input type="email" name="email" placeholder="Enter email address" required class="my-input">
+                            <input type="email" name="email" value="{{ old('email') }}" placeholder="Enter email address" required class="my-input">
                         </div>
                     </div>
 
@@ -69,7 +81,7 @@
 
         <div class="blank-side order-2">
             <img src="/images/auth-bg-2.png" alt="Auth Background" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-            </div>
+        </div>
 
     </div>
 

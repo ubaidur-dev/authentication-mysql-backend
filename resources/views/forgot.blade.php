@@ -12,7 +12,6 @@
     <div class="page-wrapper">
         
         <div class="form-side order-1">
-            
             <div class="main-box" style="margin-top: -60px;">
                 
                 <div class="heading-area">
@@ -20,13 +19,25 @@
                     <p>Enter your email to recover your account password</p>
                 </div>
 
+                @if(session('success'))
+                    <div style="background-color: #d1fae5; color: #065f46; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; font-family: 'Poppins', sans-serif; font-weight: 500;">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div style="background-color: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; font-family: 'Poppins', sans-serif; font-weight: 500;">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 <form action="{{ url('/forgot-password') }}" method="POST">
                     @csrf
                     
                     <div class="input-div">
                         <label>Email Address</label>
                         <div class="field-wrapper">
-                            <input type="email" name="email" placeholder="Enter registered email address" required class="my-input">
+                            <input type="email" name="email" value="{{ old('email') }}" placeholder="Enter registered email address" required class="my-input">
                         </div>
                     </div>
 

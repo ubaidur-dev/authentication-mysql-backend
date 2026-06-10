@@ -23,6 +23,22 @@
                     <p>Start your journey to your dream career</p>
                 </div>
 
+                @if($errors->any())
+                    <div style="background-color: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; font-family: 'Poppins', sans-serif; font-weight: 500;">
+                        <ul style="margin: 0; padding-left: 15px;">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div style="background-color: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; font-family: 'Poppins', sans-serif; font-weight: 500;">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
                 <form action="{{ url('/signup') }}" method="POST">
                     @csrf
                     
@@ -35,7 +51,7 @@
                     <div class="input-div">
                         <label>Full Name</label>
                         <div class="field-wrapper">
-                            <input type="text" id="fullName" name="name" placeholder="Enter Full Name" required 
+                            <input type="text" id="fullName" name="name" value="{{ old('name') }}" placeholder="Enter Full Name" required 
                                    pattern=".*\s+.*" title="Please enter more than one word for your full name." class="my-input" oninput="validateFullName(this)">
                         </div>
                     </div>
@@ -43,7 +59,7 @@
                     <div class="input-div">
                         <label>Email</label>
                         <div class="field-wrapper">
-                            <input type="email" id="emailField" name="email" placeholder="Enter email address" required class="my-input" oninput="validateEmail(this)">
+                            <input type="email" id="emailField" name="email" value="{{ old('email') }}" placeholder="Enter email address" required class="my-input" oninput="validateEmail(this)">
                         </div>
                     </div>
 

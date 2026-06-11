@@ -104,8 +104,7 @@
                 studentTab.className = "toggle-btn active-student";
                 adminTab.className = "toggle-btn inactive-admin";
             } else {
-                studentTab.className = "toggle-btn";
-                studentTab.style.color = "#6b7280";
+                studentTab.className = "toggle-btn inactive-admin";
                 adminTab.className = "toggle-btn active-admin";
             }
         }

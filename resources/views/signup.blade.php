@@ -260,10 +260,8 @@
             if (roleName === 'student') {
                 studentTab.className = "toggle-btn active-student";
                 adminTab.className = "toggle-btn inactive-admin";
-                adminTab.style.color = "#bd24df"; 
             } else {
-                studentTab.className = "toggle-btn";
-                studentTab.style.color = "#6b7280";
+                studentTab.className = "toggle-btn inactive-admin";
                 adminTab.className = "toggle-btn active-admin";
             }
         }

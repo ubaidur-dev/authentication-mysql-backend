@@ -55,7 +55,7 @@ body {
 
 .toggle-bar {
     display: flex;
-    background-color: #f3f4f6;
+    background-color: #e7e9ec;
     padding: 4px;
     border-radius: 50px;
     width: 250px;
@@ -72,11 +72,25 @@ body {
     border-radius: 50px;
     background: transparent;
     cursor: pointer;
+    color: #fafcff; 
+    transition: all 0.2s ease;
 }
 
-.active-student { background-color: #ffffff; color: #111827; }
-.active-admin { background-color: #ffffff; color: #7e22ce; }
-.inactive-admin { color: #bd24df; }
+.active-student {
+    background-color: #FFF2FC;
+    color: #83047A;
+    
+}
+
+.active-admin { 
+    background-color: #FFF2FC; 
+    color: #83047A;
+    border: 1px solid #ffcff4 
+}
+
+.inactive-admin { 
+    color: #6b7280;
+}
 
 .input-div {
     margin-bottom: 18px;

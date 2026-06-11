@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
-// Guest Routes (Bina login waale users ke liye)
 Route::get('/', [AuthController::class, 'showLogin']);
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
